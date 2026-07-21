@@ -1,0 +1,51 @@
+# ============================================================
+# MedIntel AI — Backend Dependencies
+# Python 3.12 · Windows x64 · No C++ Build Tools required
+# ============================================================
+#
+# INSTALL INSTRUCTIONS (run in order):
+#
+#   Step 1 — PyTorch CPU (must use the PyTorch wheel index):
+#     pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+#
+#   Step 2 — Everything else:
+#     pip install -r requirements.txt
+#
+# ============================================================
+
+# --- Web Framework ---
+fastapi==0.115.6
+uvicorn[standard]==0.32.1
+
+# --- Settings & Validation ---
+pydantic==2.10.3
+pydantic-settings==2.6.1
+
+# --- PDF Parsing ---
+# PyMuPDF ships pre-built wheels for Windows/cp312 on PyPI.
+PyMuPDF==1.25.1
+
+# --- Embeddings ---
+# sentence-transformers is pure Python; torch must already be installed
+# via the separate pip step above (PyTorch wheel index).
+sentence-transformers==3.3.1
+# torch is intentionally NOT listed here — install it via Step 1 above.
+# Listing it here without --index-url causes pip to pull a 2 GB CUDA
+# build from PyPI instead of the lightweight CPU-only wheel.
+numpy==1.26.4
+
+# --- Vector Store ---
+# chromadb 0.5.x depended on chroma-hnswlib (a C++ extension) which has
+# no pre-built wheel for Python 3.12 on Windows, causing the build error.
+#
+# chromadb 1.0+ rewrote the core in Rust and ships pre-built binary wheels
+# for Windows AMD64 / Python 3.12 directly on PyPI — no compiler needed.
+# The PersistentClient, get_or_create_collection, upsert, query, and delete
+# APIs used in vector_store.py are fully preserved in 1.x.
+chromadb==1.0.15
+
+# --- Utilities ---
+python-multipart==0.0.18   # required for FastAPI file uploads
+
+# --- Groq ---
+groq>=0.31.0
